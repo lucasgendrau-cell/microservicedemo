@@ -1,0 +1,26 @@
+eureka:
+  instance:
+    hostname: localhost
+
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+server:
+  port: 8090
+
+spring:
+  application:
+    name: student
+  datasource:
+    url: jdbc:mysql://localhost:3306/ms_demo_student?useSSL=false
+    username: root
+    password: PLACEHOLDER
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database: Mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+  config:
+    import: optional:configserver:http://localhost:8888/
+
